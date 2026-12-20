@@ -1,898 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>JOD MODS | ELITE MODERATOR</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        :root {
-            --premium-gold: #FFD700;
-            --elite-blue: #00FFFF;
-            --hacker-green: #00FF41;
-            --danger-red: #FF073A;
-            --dark-bg: #0A0A0A;
-            --card-bg: rgba(30, 30, 30, 0.98);
-        }
-
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow-x: hidden;
-            background: #000000;
-            color: white;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        body {
-            min-height: 100vh;
-            padding: 15px;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(0, 255, 65, 0.1) 0%, transparent 40%),
-                linear-gradient(135deg, #000000 0%, #0A0A0A 100%);
-            overflow-y: auto;
-        }
-
-        /* Mobile Optimized Container */
-        .container {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 25px 20px;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            position: relative;
-            border: 2px solid rgba(255, 215, 0, 0.3);
-            box-shadow: 
-                0 0 30px rgba(255, 215, 0, 0.3),
-                inset 0 0 30px rgba(0, 0, 0, 0.8);
-            margin: 10px 0;
-            min-height: auto;
-        }
-
-        /* Profile Header - Mobile Friendly */
-        .profile-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .profile-photo {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 3px solid var(--premium-gold);
-            background: linear-gradient(45deg, var(--premium-gold), var(--elite-blue));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2.5rem;
-            box-shadow: 0 0 25px var(--premium-gold);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .profile-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-user-drag: none;
-            pointer-events: none;
-        }
-
-        .profile-photo .photo-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--premium-gold), var(--elite-blue));
-            border-radius: 50%;
-        }
-
-        .profile-info {
-            text-align: center;
-        }
-
-        .moderator-name {
-            font-size: 1.6rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, var(--premium-gold), var(--elite-blue));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 8px;
-            user-select: none;
-        }
-
-        .moderator-rank {
-            font-size: 1rem;
-            color: var(--premium-gold);
-            font-weight: 600;
-            user-select: none;
-        }
-
-        .moderator-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 215, 0, 0.2);
-            padding: 10px 18px;
-            border-radius: 20px;
-            border: 1px solid var(--premium-gold);
-            margin-top: 12px;
-            font-size: 0.85rem;
-            user-select: none;
-        }
-
-        /* Password Section - Mobile Optimized */
-        .password-section {
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 15px;
-            padding: 20px 15px;
-            margin: 20px 0;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .password-label {
-            color: var(--premium-gold);
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-weight: 600;
-            user-select: none;
-        }
-
-        .password {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--hacker-green);
-            text-shadow: 0 0 10px var(--hacker-green);
-            letter-spacing: 2px;
-            margin: 15px 0;
-            word-break: break-all;
-            font-family: 'Courier New', monospace;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.8);
-            border-radius: 10px;
-            border: 1px solid rgba(0, 255, 65, 0.3);
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        /* Timer Section */
-        .timer-section {
-            margin: 20px 0;
-        }
-
-        .timer {
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 10px;
-            padding: 15px 20px;
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--elite-blue);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            font-family: 'Courier New', monospace;
-            user-select: none;
-        }
-
-        .expiry-warning {
-            color: var(--danger-red);
-            font-weight: 600;
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            user-select: none;
-        }
-
-        /* Buttons - Mobile Touch Friendly */
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin: 25px 0;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(0, 0, 0, 0.9));
-            color: var(--premium-gold);
-            border: 2px solid var(--premium-gold);
-            padding: 18px 20px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            min-height: 60px;
-            touch-action: manipulation;
-            user-select: none;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-            background: linear-gradient(135deg, var(--premium-gold), var(--hacker-green));
-            color: black;
-        }
-
-        .btn-copy {
-            color: var(--elite-blue);
-            border-color: var(--elite-blue);
-        }
-
-        .btn-copy:active {
-            background: linear-gradient(135deg, var(--elite-blue), var(--hacker-green));
-        }
-
-        /* Stats Grid - Mobile Layout */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin: 25px 0;
-        }
-
-        .stat-card {
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 12px;
-            padding: 15px 10px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            text-align: center;
-            user-select: none;
-        }
-
-        .stat-icon {
-            font-size: 1.5rem;
-            color: var(--premium-gold);
-            margin-bottom: 8px;
-        }
-
-        .stat-number {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: var(--hacker-green);
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            color: #cccccc;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-
-        /* Terminal */
-        .terminal {
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 12px;
-            padding: 15px;
-            margin-top: 20px;
-            text-align: left;
-            border: 1px solid rgba(0, 255, 65, 0.2);
-            font-family: 'Courier New', monospace;
-            font-size: 0.85rem;
-            color: var(--hacker-green);
-            line-height: 1.4;
-            max-height: 150px;
-            overflow-y: auto;
-            user-select: none;
-        }
-
-        .terminal-line {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: flex-start;
-        }
-
-        .prompt {
-            color: var(--elite-blue);
-            margin-right: 8px;
-            font-weight: bold;
-        }
-
-        /* Footer */
-        .footer {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 215, 0, 0.2);
-            color: #888888;
-            font-size: 0.8rem;
-            user-select: none;
-        }
-
-        .powered-by {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 8px;
-            font-size: 0.8rem;
-        }
-
-        /* Redirect Overlay - Mobile Friendly */
-        .redirect-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            color: var(--hacker-green);
-            text-align: center;
-            padding: 20px;
-        }
-
-        .redirect-title {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .redirect-countdown {
-            font-size: 3rem;
-            color: var(--danger-red);
-            margin: 20px 0;
-            font-weight: bold;
-        }
-
-        .redirect-message {
-            font-size: 1rem;
-            line-height: 1.5;
-            margin-bottom: 25px;
-            max-width: 300px;
-        }
-
-        .redirect-btn {
-            background: transparent;
-            color: var(--elite-blue);
-            border: 2px solid var(--elite-blue);
-            padding: 12px 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-
-        /* Security Warning */
-        .security-warning {
-            background: rgba(255, 7, 58, 0.2);
-            border: 1px solid var(--danger-red);
-            border-radius: 10px;
-            padding: 12px;
-            margin: 15px 0;
-            font-size: 0.8rem;
-            color: #ff9999;
-            text-align: center;
-        }
-
-        /* Mobile Specific Improvements */
-        @media (max-width: 380px) {
-            .container {
-                padding: 20px 15px;
-            }
-            
-            .profile-photo {
-                width: 90px;
-                height: 90px;
-                font-size: 2rem;
-            }
-            
-            .moderator-name {
-                font-size: 1.4rem;
-            }
-            
-            .password {
-                font-size: 1.3rem;
-                padding: 12px;
-            }
-            
-            .btn {
-                padding: 16px 15px;
-                font-size: 1rem;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Smooth scrolling for mobile */
-        .container {
-            -webkit-overflow-scrolling: touch;
-        }
-
-        /* Hide scrollbars but keep functionality */
-        .terminal::-webkit-scrollbar {
-            width: 3px;
-        }
-
-        .terminal::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .terminal::-webkit-scrollbar-thumb {
-            background: var(--premium-gold);
-            border-radius: 3px;
-        }
-
-        /* Ensure body scrolls properly */
-        body {
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#07050f" />
+<meta name="robots" content="noarchive, nosnippet, noimageindex" />
+<meta name="copyright" content="© 2026 JOD MODS — All Rights Reserved" />
+<title>JOD MODS — Official Key Portal</title>
+<link rel="icon" type="image/png" href="https://iili.io/nMXH8ue.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+<script src="./config.js"></script>
+<style>
+:root{
+  --bg:#06040d;--surface:rgba(17,13,30,.88);--surface-2:rgba(9,7,18,.92);
+  --purple:#7B2EFF;--purple-glow:#a855f7;--neon:#39FF14;--cyan:#00E5FF;
+  --warn:#FFAB40;--err:#FF4D6D;--text:#f3f0ff;--muted:#9a92b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+body{display:flex;flex-direction:column;position:relative}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.32;z-index:1;pointer-events:none}
+.orb.p{width:420px;height:420px;background:var(--purple);top:-140px;left:-120px}
+.orb.c{width:360px;height:360px;background:var(--cyan);bottom:-150px;right:-110px}
+.wrap{position:relative;z-index:5;flex:1;width:100%;max-width:540px;margin:0 auto;padding:24px 16px 32px;display:flex;flex-direction:column;justify-content:center}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding:10px 14px;border-radius:16px;background:rgba(17,13,30,.78);border:1px solid rgba(255,255,255,.08)}
+.brand-mini{display:flex;align-items:center;gap:10px}
+.brand-mini img{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1.5px solid var(--purple-glow)}
+.brand-mini span{font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px;letter-spacing:2px;background:linear-gradient(90deg,#fff,var(--purple-glow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{padding:5px 11px;border-radius:99px;background:rgba(57,255,20,.1);border:1px solid rgba(57,255,20,.35);color:var(--neon);font-size:10.5px;font-weight:700}
+.card{position:relative;border-radius:26px;padding:28px 22px 24px;background:var(--surface);border:1px solid rgba(255,255,255,.1);box-shadow:0 28px 80px rgba(0,0,0,.78)}
+.view{display:none}.view.active{display:block;animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;margin-bottom:20px}
+.hero img{width:82px;height:82px;border-radius:22px;object-fit:cover;border:2px solid var(--purple-glow);margin-bottom:12px}
+.hero h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(22px,5vw,28px);letter-spacing:1.6px}
+.hero p{color:var(--muted);font-size:13px;margin-top:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.box{background:var(--surface-2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px;text-align:center}
+.box .l{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.box .v{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:800;margin-top:4px;color:var(--neon)}
+.box .v.p{color:#d8b4fe}
+.banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;margin-bottom:14px;background:rgba(255,171,64,.12);border:1px solid rgba(255,171,64,.35);color:var(--warn);font-size:12px;font-weight:700}
+.banner.show{display:flex}
+.btn{width:100%;padding:16px 20px;border:none;border-radius:16px;cursor:pointer;font-family:'Orbitron',sans-serif;font-weight:800;font-size:14px;letter-spacing:1.8px;color:#fff;background:linear-gradient(135deg,var(--purple),#9333ea 50%,var(--cyan));box-shadow:0 12px 32px rgba(123,46,255,.42)}
+.btn.active-mode{background:linear-gradient(135deg,#059669,#10b981,#00E5FF)}
+.code-box{margin-top:14px;padding:12px;border-radius:14px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08)}
+.code-box label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700;letter-spacing:1px}
+.row{display:flex;gap:8px}
+.row input{flex:1;padding:11px 12px;border-radius:11px;border:1px solid rgba(0,229,255,.28);background:#070511;color:#fff;font-family:'JetBrains Mono',monospace;font-size:12.5px;outline:none}
+.btn-sm{padding:11px 14px;border-radius:11px;border:none;cursor:pointer;font-weight:800;font-size:12px;background:linear-gradient(135deg,#00c853,var(--neon));color:#041106}
+.console{border-radius:16px;overflow:hidden;background:#05040a;border:1px solid rgba(123,46,255,.4)}
+.console-head{padding:9px 14px;background:rgba(123,46,255,.12);font-family:'JetBrains Mono',monospace;font-size:11px;color:#d8b4fe}
+.console-body{height:190px;overflow-y:auto;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;color:#d6f5e3}
+.ok{color:var(--neon)}.info{color:var(--cyan)}.warn{color:var(--warn)}.err{color:var(--err)}
+.key-card{padding:20px 14px;border-radius:18px;text-align:center;background:rgba(123,46,255,.12);border:1.5px dashed rgba(0,229,255,.5)}
+.key-tag{display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(57,255,20,.14);color:var(--neon);font-size:10px;font-weight:800;letter-spacing:1.6px;margin-bottom:10px}
+.key-text{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:clamp(16px,4vw,22px);letter-spacing:1.5px;word-break:break-all;user-select:text}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sec{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:12px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.sec.copy{background:linear-gradient(135deg,#00c853,var(--neon));color:#041106;border:none;font-weight:800}
+.cd{margin-top:14px;padding:14px;border-radius:14px;background:rgba(0,0,0,.4);border:1px solid rgba(255,171,64,.25);text-align:center}
+.cd .l{font-size:10px;color:var(--warn);letter-spacing:2px;font-weight:800;margin-bottom:6px}
+.cd .t{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;color:var(--warn)}
+.note{text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.soc{padding:10px 6px;border-radius:11px;text-align:center;text-decoration:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--text);font-size:11px;font-weight:700}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);padding:11px 18px;border-radius:12px;background:#100d1f;color:#fff;border:1px solid var(--cyan);font-size:12.5px;font-weight:700;transition:.25s ease;z-index:999}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;color:var(--muted);font-size:11px}
+@media(max-width:440px){.socials{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-    <!-- Redirect Overlay -->
-    <div class="redirect-overlay" id="redirectOverlay">
-        <div class="redirect-title">🔐 SECURITY PROTOCOL ACTIVATED</div>
-        <div class="redirect-message">
-            Session security breach detected. Redirecting to secure server...
+<canvas id="bgCanvas"></canvas>
+<div class="orb p"></div><div class="orb c"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand-mini"><img src="https://iili.io/nMXH8ue.png" alt="JOD MODS" /><span>JOD MODS</span></div>
+    <div class="pill">OFFICIAL</div>
+  </header>
+
+  <main class="card">
+    <div class="banner" id="banner"><span id="bannerTxt">Active key available</span><span id="bannerTimer">--:--:--</span></div>
+
+    <section class="view active" id="viewLanding">
+      <div class="hero">
+        <img src="https://iili.io/nMXH8ue.png" alt="JOD MODS" />
+        <h1>JOD MODS</h1>
+        <p>Complete verification to generate your access key.</p>
+      </div>
+      <div class="meta">
+        <div class="box"><div class="l">Duration</div><div class="v">12 HOURS</div></div>
+        <div class="box"><div class="l">Cooldown</div><div class="v p">12 HOURS</div></div>
+      </div>
+
+      <button class="btn" id="genBtn" type="button">GENERATE KEY 🔐</button>
+
+      <div class="code-box">
+        <label for="codeInput">VERIFICATION CODE (1-TIME USE)</label>
+        <div class="row">
+          <input id="codeInput" type="text" placeholder="Enter code from redirect..." autocomplete="off" />
+          <button class="btn-sm" id="verifyBtn" type="button">VERIFY</button>
         </div>
-        <div class="redirect-countdown" id="redirectTimer">3</div>
-        <button class="redirect-btn" onclick="redirectNow()">
-            <i class="fas fa-shield-alt"></i> CONTINUE TO SECURE SERVER
-        </button>
-    </div>
-    
-    <div class="container">
-        <!-- Security Warning -->
-        <div class="security-warning">
-            <i class="fas fa-exclamation-triangle"></i> 
-            SECURITY NOTICE: Do not minimize or switch tabs. Session will be terminated.
-        </div>
+      </div>
+      <p class="note">Each code is checked &amp; expired after one use.</p>
 
-        <!-- Profile Header -->
-        <div class="profile-header">
-            <div class="profile-photo">
-                <!-- Fixed profile photo -->
-                <img src="https://image.zaw-myo.workers.dev/image/6abd44b9-7d82-424a-8172-47fed8c7c7d2" alt="JOD Moderator">
-            </div>
-            <div class="profile-info">
-                <div class="moderator-name">JOD MODERATOR</div>
-                <div class="moderator-rank">ELITE FREE FIRE MODERATOR</div>
-                <div class="moderator-badge">
-                    <i class="fas fa-shield-alt"></i>
-                    OFFICIAL ACCESS
-                </div>
-            </div>
-        </div>
-        
-        <!-- Password Section -->
-        <div class="password-section">
-            <div class="password-label">
-                <i class="fas fa-key"></i>
-                ACCESS KEY
-            </div>
-            <div class="password" id="password">INITIALIZING SYSTEM...</div>
-            
-            <div class="timer-section">
-                <div class="timer">
-                    <i class="fas fa-clock"></i>
-                    <span id="timer">03:00:00</span>
-                </div>
-            </div>
-            
-            <div class="expiry-warning">
-                <i class="fas fa-exclamation-triangle"></i>
-                EXPIRES IN 3 HOURS
-            </div>
-        </div>
-        
-        <!-- Buttons -->
-        <div class="button-group">
-            <button class="btn" onclick="generatePassword()">
-                <i class="fas fa-bolt"></i>
-                GENERATE KEY
-            </button>
-            <button class="btn btn-copy" onclick="copyPassword()">
-                <i class="fas fa-copy"></i>
-                COPY KEY
-            </button>
-        </div>
+      <div class="socials">
+        <a class="soc" href="https://t.me/JODxCHEATS/3" target="_blank" rel="noopener">Telegram</a>
+        <a class="soc" href="https://youtube.com/@jodxcheats_12?si=bqIFXAzSwfwnwyww" target="_blank" rel="noopener">YouTube</a>
+        <a class="soc" href="https://www.instagram.com/jodxgamers?psln=MmsweHdlNm1vbHQ4" target="_blank" rel="noopener">Instagram</a>
+        <a class="soc" href="https://whatsapp.com/channel/0029VbAVdQo4yltKfthn201e" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </section>
 
-        <!-- Stats Grid -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="stat-number">2.7K+</div>
-                <div class="stat-label">USERS</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-shield-check"></i>
-                </div>
-                <div class="stat-number">100%</div>
-                <div class="stat-label">SECURE</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">SUPPORT</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <div class="stat-number">4.8</div>
-                <div class="stat-label">RATING</div>
-            </div>
-        </div>
-        
-        <!-- Terminal -->
-        <div class="terminal">
-            <div class="terminal-line">
-                <span class="prompt">>></span>
-                <span>INITIALIZING SECURITY PROTOCOL...</span>
-            </div>
-            <div class="terminal-line">
-                <span class="prompt">>></span>
-                <span>CONNECTING TO NETWORK...</span>
-            </div>
-            <div class="terminal-line">
-                <span class="prompt">>></span>
-                <span>ENCRYPTION: ACTIVE</span>
-            </div>
-            <div class="terminal-line">
-                <span class="prompt">>></span>
-                <span id="terminal-status">READY FOR KEY GENERATION</span>
-            </div>
-        </div>
+    <section class="view" id="viewConsole">
+      <div class="hero" style="margin-bottom:12px"><h1>JOD MODS</h1><p>Verifying code &amp; syncing…</p></div>
+      <div class="console">
+        <div class="console-head">jodmods@console:~$</div>
+        <div class="console-body" id="conBody"></div>
+      </div>
+    </section>
 
-        <!-- Footer -->
-        <div class="footer">
-            <div>© 2025 JOD MODS SYSTEM</div>
-            <div class="powered-by">
-                <i class="fas fa-bolt"></i>
-                FREE FIRE NETWORK
-            </div>
-        </div>
-    </div>
+    <section class="view" id="viewResult">
+      <div class="key-card">
+        <div class="key-tag">JOD MODS ACCESS KEY</div>
+        <div class="key-text" id="keyOut">—</div>
+      </div>
+      <div class="actions">
+        <button class="sec copy" id="copyBtn" type="button">📋 COPY KEY</button>
+        <button class="sec" id="homeBtn" type="button">← HOME</button>
+      </div>
+      <div class="cd"><div class="l">NEXT KEY AVAILABLE IN</div><div class="t" id="cdOut">12:00:00</div></div>
+    </section>
+  </main>
+</div>
 
-    <script>
-        // Security Variables
-        let redirectCountdown = 3;
-        const redirectOverlay = document.getElementById('redirectOverlay');
-        let redirectInterval;
-        let pageLeft = false;
+<footer>© 2026 JOD MODS • All Rights Reserved</footer>
+<div id="toast"></div>
 
-        // Mobile optimized functions
-        function generatePassword() {
-            const prefix = "JODMODS";
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-            let password = '';
-            
-            for (let i = 0; i < 8; i++) {
-                password += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            
-            const now = new Date();
-            password = prefix + '-' + password;
-            
-            document.getElementById('password').textContent = password;
-            document.getElementById('terminal-status').textContent = `KEY GENERATED: ${password}`;
-            document.getElementById('terminal-status').style.color = '#00FF41';
-            
-            const expiryTime = new Date(now.getTime() + 3 * 60 * 60 * 1000);
-            localStorage.setItem('jodmods_password', password);
-            localStorage.setItem('jodmods_expiry', expiryTime.getTime());
-            
-            updateTimer();
-            
-            // Mobile vibration if supported
-            if (navigator.vibrate) {
-                navigator.vibrate(100);
-            }
-            
-            // Visual feedback
-            const passwordSection = document.querySelector('.password-section');
-            passwordSection.style.transform = 'scale(1.02)';
-            setTimeout(() => {
-                passwordSection.style.transform = 'scale(1)';
-            }, 200);
-        }
-        
-        function copyPassword() {
-            const password = document.getElementById('password').textContent;
-            if (password !== 'INITIALIZING SYSTEM...' && !password.includes('EXPIRED')) {
-                console.log('Copying password:', password);
-                
-                // Modern clipboard API for mobile
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(password).then(() => {
-                        console.log('Copy successful with modern API');
-                        showCopySuccess();
-                    }).catch(err => {
-                        console.log('Modern API failed, using fallback');
-                        useFallbackCopy(password);
-                    });
-                } else {
-                    console.log('Modern API not available, using fallback');
-                    useFallbackCopy(password);
-                }
-            } else {
-                console.log('Password not ready for copy');
-            }
-        }
+<script>
+(() => {
+  const CFG = Object.assign({
+    DB_URL: "https://online-login-jod-default-rtdb.firebaseio.com",
+    SHORTENER_URL: "https://urlking.in/aab008",
+    VERIFY_ENDPOINT: "/.netlify/functions/claim",
+    KEY_HOURS: 12,
+    COOLDOWN_HOURS: 12
+  }, window.JOD_CONFIG || {});
 
-        function useFallbackCopy(password) {
-            console.log('Using fallback copy method');
-            
-            // Create a temporary input element
-            const tempInput = document.createElement('input');
-            tempInput.value = password;
-            tempInput.style.position = 'absolute';
-            tempInput.style.left = '-1000px';
-            tempInput.style.top = '0';
-            tempInput.style.opacity = '0';
-            document.body.appendChild(tempInput);
-            
-            // Select and copy
-            tempInput.select();
-            tempInput.setSelectionRange(0, 99999); // For mobile devices
-            
-            try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    console.log('Fallback copy successful');
-                    showCopySuccess();
-                } else {
-                    console.log('Fallback copy failed');
-                    // Last resort - show alert with password
-                    alert('Copy this key: ' + password);
-                }
-            } catch (err) {
-                console.log('Fallback copy error:', err);
-                // Last resort - show alert with password
-                alert('Copy this key: ' + password);
-            }
-            
-            // Clean up
-            document.body.removeChild(tempInput);
-        }
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-        function showCopySuccess() {
-            console.log('Showing copy success');
-            const copyBtn = document.querySelector('.btn-copy');
-            const originalText = copyBtn.innerHTML;
-            const originalBackground = copyBtn.style.background;
-            
-            copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED!';
-            copyBtn.style.background = 'linear-gradient(135deg, #00FF41, #006600)';
-            copyBtn.style.borderColor = '#00FF41';
-            
-            document.getElementById('terminal-status').textContent = 'KEY COPIED TO CLIPBOARD';
-            document.getElementById('terminal-status').style.color = '#00FFFF';
-            
-            // Mobile vibration
-            if (navigator.vibrate) {
-                navigator.vibrate(50);
-            }
-            
-            setTimeout(() => {
-                copyBtn.innerHTML = originalText;
-                copyBtn.style.background = originalBackground;
-                copyBtn.style.borderColor = '';
-            }, 2000);
-        }
-        
-        function updateTimer() {
-            const expiry = localStorage.getItem('jodmods_expiry');
-            if (!expiry) {
-                document.getElementById('timer').textContent = '03:00:00';
-                return;
-            }
-            
-            const now = new Date().getTime();
-            const timeLeft = parseInt(expiry) - now;
-            
-            if (timeLeft <= 0) {
-                document.getElementById('password').textContent = 'KEY EXPIRED';
-                document.getElementById('timer').textContent = '00:00:00';
-                document.querySelector('.expiry-warning').innerHTML = 
-                    '<i class="fas fa-exclamation-triangle"></i> KEY EXPIRED';
-                document.getElementById('terminal-status').textContent = 'KEY EXPIRED - GENERATE NEW KEY';
-                document.getElementById('terminal-status').style.color = '#FF073A';
-                return;
-            }
-            
-            const hours = Math.floor(timeLeft / (1000 * 60 * 60));
-            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-            
-            const formattedTime = 
-                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            
-            document.getElementById('timer').textContent = formattedTime;
-            
-            if (hours === 0 && minutes < 30) {
-                document.querySelector('.timer').style.color = '#FF073A';
-            }
-        }
-        
-        function loadPassword() {
-            const savedPassword = localStorage.getItem('jodmods_password');
-            const expiry = localStorage.getItem('jodmods_expiry');
-            
-            if (savedPassword && expiry) {
-                const now = new Date().getTime();
-                if (now < parseInt(expiry)) {
-                    document.getElementById('password').textContent = savedPassword;
-                    document.getElementById('terminal-status').textContent = 'ACCESS ACTIVE - KEY VALID';
-                } else {
-                    document.getElementById('password').textContent = 'KEY EXPIRED';
-                    document.getElementById('terminal-status').textContent = 'KEY EXPIRED - GENERATE NEW KEY';
-                    document.getElementById('terminal-status').style.color = '#FF073A';
-                }
-            }
-            
-            updateTimer();
-            setInterval(updateTimer, 1000);
-        }
-        
-        // Enhanced Security Functions
-        function triggerSecurityRedirect() {
-            console.log('Triggering security redirect - user left page and returned');
-            redirectOverlay.style.display = 'flex';
-            redirectCountdown = 3;
-            document.getElementById('redirectTimer').textContent = redirectCountdown;
-            
-            // Clear existing intervals
-            if (redirectInterval) clearInterval(redirectInterval);
-            
-            // Start redirect countdown
-            redirectInterval = setInterval(() => {
-                redirectCountdown--;
-                document.getElementById('redirectTimer').textContent = redirectCountdown;
-                
-                if (redirectCountdown <= 0) {
-                    clearInterval(redirectInterval);
-                    redirectNow();
-                }
-            }, 1000);
-        }
+  let activeClaim = null, timerId = null, busy = false;
 
-        function redirectNow() {
-            // YAHAN APNA LINK SHORTENER URL DALDO
-            window.location.href = "https://sub4unlock.com/SL/1722418";
-        }
+  function getDeviceId(){
+    let id = localStorage.getItem("jodmods_device_id");
+    if(!id) id = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+    localStorage.setItem("jodmods_device_id", id);
+    return id;
+  }
+  const DEVICE_ID = getDeviceId();
 
-        function initializeSecurity() {
-            // Check if this is a returning user (page was left and came back)
-            const pageWasLeft = sessionStorage.getItem('jodmods_page_left');
-            
-            if (pageWasLeft === 'true') {
-                console.log('User returned after leaving page - triggering redirect');
-                triggerSecurityRedirect();
-            }
-        }
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+  function showView(id){
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    $(id).classList.add("active");
+  }
+  function log(cls, msg){
+    const d = new Date();
+    const row = document.createElement("div");
+    row.className = cls;
+    row.textContent = `[${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}] ${msg}`;
+    $("conBody").appendChild(row);
+    $("conBody").scrollTop = $("conBody").scrollHeight;
+  }
 
-        // Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Page loaded, initializing...');
-            loadPassword();
-            initializeSecurity();
-            
-            // Auto scroll to top
-            window.scrollTo(0, 0);
-            
-            // Add smooth scrolling
-            document.body.style.scrollBehavior = 'smooth';
-            
-            // Test copy functionality
-            console.log('Clipboard API available:', !!navigator.clipboard);
-            console.log('execCommand available:', !!document.execCommand);
-        });
+  async function fbGet(p){
+    try{ const r = await fetch(CFG.DB_URL + p + ".json", { cache: "no-store" }); return r.ok ? await r.json() : null; }
+    catch{ return null; }
+  }
+  async function fbDelete(p){
+    try{ const r = await fetch(CFG.DB_URL + p + ".json", { method: "DELETE" }); return r.ok; }
+    catch{ return false; }
+  }
 
-        // Fixed visibility change detection - only redirects when user actually leaves
-        document.addEventListener('visibilitychange', function() {
-            if (document.hidden) {
-                console.log('Page hidden - marking for redirect');
-                sessionStorage.setItem('jodmods_page_left', 'true');
-                pageLeft = true;
-            } else {
-                // Only trigger redirect if user actually left the page
-                if (pageLeft) {
-                    console.log('Page visible again after leaving - checking security');
-                    setTimeout(() => {
-                        if (sessionStorage.getItem('jodmods_page_left') === 'true') {
-                            triggerSecurityRedirect();
-                        }
-                    }, 500);
-                }
-            }
-        });
+  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+  function clearClaim(deletedMsg = false){
+    activeClaim = null; stopTimer();
+    $("banner").classList.remove("show");
+    $("genBtn").classList.remove("active-mode");
+    $("genBtn").textContent = "GENERATE KEY 🔐";
+    if($("viewResult").classList.contains("active")) showView("viewLanding");
+    if(deletedMsg) toast("Key removed by admin. Generate a new key.");
+  }
 
-        // Handle page focus/blur events
-        window.addEventListener('blur', function() {
-            console.log('Window lost focus - marking for redirect');
-            sessionStorage.setItem('jodmods_page_left', 'true');
-            pageLeft = true;
-        });
+  async function verifyClaim(claim){
+    if(!claim || !claim.key || !claim.nextAt || Date.now() >= claim.nextAt) return null;
+    const node = await fbGet("/keys/" + claim.key);
+    if(!node || node.status === "revoked" || node.status === "deleted"){
+      await fbDelete("/getkey_claims/" + DEVICE_ID);
+      return null;
+    }
+    return claim;
+  }
 
-        window.addEventListener('focus', function() {
-            // Only trigger if user actually left the page
-            if (pageLeft) {
-                console.log('Window gained focus after leaving - checking security');
-                setTimeout(() => {
-                    if (sessionStorage.getItem('jodmods_page_left') === 'true') {
-                        triggerSecurityRedirect();
-                    }
-                }, 500);
-            }
-        });
+  function applyClaimUI(claim){
+    stopTimer();
+    if(!claim){ clearClaim(false); return; }
+    activeClaim = claim;
+    $("banner").classList.add("show");
+    $("genBtn").classList.add("active-mode");
+    $("genBtn").textContent = "🔑 VIEW MY KEY";
+    const tick = () => {
+      const left = claim.nextAt - Date.now();
+      if(left <= 0){ clearClaim(false); return; }
+      const s = Math.floor(left / 1000);
+      const txt = `${pad(Math.floor(s/3600))}:${pad(Math.floor((s%3600)/60))}:${pad(s%60)}`;
+      $("bannerTimer").textContent = txt;
+      $("cdOut").textContent = txt;
+    };
+    tick(); timerId = setInterval(tick, 1000);
+  }
 
-        // Handle beforeunload event (page refresh/close)
-        window.addEventListener('beforeunload', function() {
-            console.log('Page unloading - marking for redirect');
-            sessionStorage.setItem('jodmods_page_left', 'true');
-        });
+  async function claimKeyWithCode(codeValue){
+    if(busy) return;
+    const code = (codeValue || "").trim().toUpperCase();
+    if(!code){ toast("Enter verification code."); return; }
+    if(!CFG.VERIFY_ENDPOINT){ toast("Set VERIFY_ENDPOINT in config.js"); return; }
 
-        // Prevent right-click context menu
-        document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-            return false;
-        });
+    busy = true;
+    showView("viewConsole");
+    $("conBody").innerHTML = "";
+    log("info", "Validating 1-time code...");
+    await sleep(250);
 
-        // Prevent text selection
-        document.addEventListener('selectstart', function(e) {
-            e.preventDefault();
-            return false;
-        });
+    try{
+      const r = await fetch(CFG.VERIFY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, deviceId: DEVICE_ID })
+      });
+      const data = await r.json().catch(() => ({}));
+      if(!r.ok || !data.ok || !data.key){
+        log("err", data.error || "Invalid or already used code.");
+        await sleep(900);
+        showView("viewLanding");
+        toast(data.error || "Invalid code.");
+        busy = false;
+        return;
+      }
+      log("ok", "Verified & locked. Issued: " + data.key);
+      await sleep(350);
+      const claim = { key: data.key, nextAt: data.nextAt || (Date.now() + CFG.COOLDOWN_HOURS * 3600 * 1000) };
+      applyClaimUI(claim);
+      $("keyOut").textContent = claim.key;
+      showView("viewResult");
+      toast("Key generated!");
+    }catch{
+      log("err", "Verification endpoint unreachable.");
+      await sleep(800);
+      showView("viewLanding");
+      toast("Network error.");
+    }
+    busy = false;
+  }
 
-        // Prevent drag and drop
-        document.addEventListener('dragstart', function(e) {
-            e.preventDefault();
-            return false;
-        });
+  async function onGenClick(){
+    if(busy) return;
+    const raw = await fbGet("/getkey_claims/" + DEVICE_ID);
+    const valid = await verifyClaim(raw);
+    if(valid){ applyClaimUI(valid); $("keyOut").textContent = valid.key; showView("viewResult"); return; }
+    if(raw && raw.key){ clearClaim(true); return; }
 
-        // Ensure smooth scrolling on mobile
-        document.addEventListener('touchstart', function() {
-            // Enable smooth scrolling for touch devices
-        });
-    </script>
+    toast("Opening verification link...");
+    window.open(CFG.SHORTENER_URL, "_blank", "noopener");
+    $("codeInput").focus();
+  }
+
+  $("genBtn").addEventListener("click", onGenClick);
+  $("verifyBtn").addEventListener("click", () => claimKeyWithCode($("codeInput").value));
+  $("homeBtn").addEventListener("click", () => showView("viewLanding"));
+  $("copyBtn").addEventListener("click", async () => {
+    const k = $("keyOut").textContent.trim();
+    if(!k || k === "—") return;
+    try{ await navigator.clipboard.writeText(k); }catch{}
+    toast("Key copied!");
+  });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const params = new URLSearchParams(location.search);
+    const urlCode = params.get("code");
+    if(urlCode){ $("codeInput").value = urlCode; await claimKeyWithCode(urlCode); return; }
+
+    const raw = await fbGet("/getkey_claims/" + DEVICE_ID);
+    const valid = await verifyClaim(raw);
+    applyClaimUI(valid);
+
+    setInterval(async () => {
+      if(busy || !activeClaim) return;
+      const still = await verifyClaim(activeClaim);
+      if(!still) clearClaim(true);
+    }, 15000);
+  });
+})();
+</script>
 </body>
 </html>
