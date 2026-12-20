@@ -129,6 +129,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 .note{text-align:center;font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
 
+/* Console Box */
 .console-box{
   border-radius:16px;overflow:hidden;background:#05040a;
   border:1px solid rgba(123,46,255,.4);box-shadow:inset 0 0 30px rgba(123,46,255,.12);
@@ -259,7 +260,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
         <button class="btn-primary" id="mainBtn" type="button">
           <span id="mainBtnText">GENERATE KEY 🔐</span>
         </button>
-        <p class="note" id="noteText">One-time verification link per device. Valid for 12 hours.</p>
+        <p class="note" id="noteText">One key per device. Valid for 12 hours.</p>
 
         <div class="divider"></div>
         <div class="socials" id="socialsLanding"></div>
@@ -318,17 +319,15 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
 <script>
 (() => {
   const DB_URL = "https://online-login-jod-default-rtdb.firebaseio.com";
-  const SHORTENER_URL = "https://urlking.in/aab008";
   const KEY_HOURS = 12;
   const COOLDOWN_HOURS = 12;
-  const NONCE_TTL_MS = 15 * 60 * 1000;
   const DEFAULT_BTN_TEXT = "GENERATE KEY 🔐";
 
   const DEFAULT_CFG = {
     enabled: true,
     title: "JOD MODS",
     subtitle: "Official license portal. Claim your access key below.",
-    description: "One-time verification link per device. Valid for 12 hours.",
+    description: "One key per device. Valid for 12 hours.",
     buttonText: DEFAULT_BTN_TEXT,
     footer: "© 2026 JOD MODS • All Rights Reserved",
     logoUrl: "https://iili.io/nMXH8ue.png",
@@ -372,12 +371,6 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
       return r.ok ? await r.json() : null;
     }catch{ return null; }
   }
-  async function fbPatch(path, body){
-    try{
-      const r = await fetch(DB_URL + path + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      return r.ok ? await r.json() : null;
-    }catch{ return null; }
-  }
   async function fbDelete(path){
     try{
       const r = await fetch(DB_URL + path + ".json", { method: "DELETE" });
@@ -391,11 +384,6 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     return `JOD-MODS-12H-${suffix}`;
   }
 
-  function makeNonce(){
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    return "V-" + Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-  }
-
   function showView(id){
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     $(id).classList.add("active");
@@ -407,7 +395,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     el.textContent = msg;
     $("toasts").appendChild(el);
     requestAnimationFrame(() => el.classList.add("show"));
-    setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 260); }, 2600);
+    setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 260); }, 2400);
   }
 
   function confetti(){
@@ -498,37 +486,43 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     timerId = setInterval(tick, 1000);
   }
 
-  async function issueKeyAfterNonce(nonce){
+  async function handleMain(){
     if(busy) return;
+    if(CFG.enabled === false){ toast("Key generation is currently unavailable.", "err"); return; }
+
     busy = true;
     showView("viewConsole");
     consoleReset();
 
-    consoleLog("info", ">", "Checking 1-time verification link…");
-    consoleStep(25, "Verifying link…");
+    consoleLog("info", ">", "Connecting to JOD MODS server…");
+    consoleStep(20, "Checking session…");
     await sleep(300);
 
-    const cleanNonce = String(nonce || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    const rec = cleanNonce ? await fbGet("/verify_nonces/" + cleanNonce) : null;
-    const expired = !rec || (Date.now() - (rec.createdAt || 0)) > NONCE_TTL_MS;
+    const rawClaim = await fbGet("/getkey_claims/" + DEVICE_ID);
+    const validClaim = await verifyClaimWithAdmin(rawClaim);
 
-    if(!rec || rec.used === true || expired){
-      consoleLog("err", "✗", "Invalid or already used 1-time link");
-      consoleStep(100, "REJECTED");
-      sessionStorage.removeItem("jod_pending_nonce");
-      await sleep(900);
-      showView("viewLanding");
-      toast("Link expired or already used. Click GENERATE KEY 🔐.", "err");
+    if(validClaim){
+      consoleLog("ok", "✓", "Active key verified");
+      consoleStep(100, "READY");
+      await sleep(350);
+      applyClaimUI(validClaim);
+      $("keyValue").textContent = validClaim.key;
+      showView("viewResult");
       busy = false;
       return;
     }
 
-    // Consume nonce immediately so it can never be reused
-    await fbPatch("/verify_nonces/" + cleanNonce, { used: true, usedBy: DEVICE_ID, usedAt: Date.now() });
-    sessionStorage.removeItem("jod_pending_nonce");
-    consoleLog("ok", "✓", "1-time link verified & locked");
-    consoleStep(60, "Allocating key…");
-    await sleep(300);
+    if(rawClaim && rawClaim.key){
+      consoleLog("warn", "!", "Previous key no longer active — resetting");
+      await sleep(400);
+      clearActiveState(true);
+      busy = false;
+      return;
+    }
+
+    consoleLog("info", ">", "Issuing new license key…");
+    consoleStep(55, "Allocating key…");
+    await sleep(350);
 
     let code = null;
     for(let i = 0; i < 8; i++){
@@ -589,47 +583,6 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     confetti();
     toast("Key generated!", "ok");
     busy = false;
-  }
-
-  async function handleMain(){
-    if(busy) return;
-    if(CFG.enabled === false){ toast("Key generation is currently unavailable.", "err"); return; }
-
-    const rawClaim = await fbGet("/getkey_claims/" + DEVICE_ID);
-    const validClaim = await verifyClaimWithAdmin(rawClaim);
-    if(validClaim){
-      applyClaimUI(validClaim);
-      $("keyValue").textContent = validClaim.key;
-      showView("viewResult");
-      return;
-    }
-    if(rawClaim && rawClaim.key){
-      clearActiveState(true);
-      return;
-    }
-
-    busy = true;
-    showView("viewConsole");
-    consoleReset();
-    consoleLog("info", ">", "Creating 1-time verification session…");
-    consoleStep(50, "Preparing link…");
-
-    const nonce = makeNonce();
-    sessionStorage.setItem("jod_pending_nonce", nonce);
-    await fbPut("/verify_nonces/" + nonce, {
-      deviceId: DEVICE_ID,
-      used: false,
-      createdAt: Date.now()
-    });
-
-    consoleLog("ok", "✓", "Opening verification link…");
-    consoleStep(100, "REDIRECTING");
-    toast("Complete verification to get your key…", "ok");
-    busy = false;
-
-    const target = (CFG.verifyLink || SHORTENER_URL || "").trim();
-    if(target) window.open(target, "_blank", "noopener");
-    showView("viewLanding");
   }
 
   async function copyKey(){
@@ -694,22 +647,14 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
       return;
     }
 
-    const params = new URLSearchParams(location.search);
-    const urlNonce = params.get("v") || sessionStorage.getItem("jod_pending_nonce");
-    if(params.get("verified") === "1" && urlNonce){
-      history.replaceState({}, "", location.pathname);
-      await issueKeyAfterNonce(urlNonce);
-      return;
-    }
-
     const rawClaim = await fbGet("/getkey_claims/" + DEVICE_ID);
     const validClaim = await verifyClaimWithAdmin(rawClaim);
     applyClaimUI(validClaim);
 
     setInterval(async () => {
       if(busy || !activeClaim) return;
-      const still = await verifyClaimWithAdmin(activeClaim);
-      if(!still) clearActiveState(true);
+      const stillValid = await verifyClaimWithAdmin(activeClaim);
+      if(!stillValid) clearActiveState(true);
     }, 15000);
   });
 })();
