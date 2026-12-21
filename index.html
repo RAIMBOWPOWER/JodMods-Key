@@ -236,7 +236,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     <div class="card">
 
       <div class="banner" id="banner">
-        <span id="bannerText">Active key available</span>
+        <span id="bannerText">Active key (12H)</span>
         <span id="bannerTimer">--:--:--</span>
       </div>
 
@@ -295,7 +295,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
         </div>
 
         <div class="cd-wrap">
-          <div class="cd-lbl">Key Expires In (12H Timer)</div>
+          <div class="cd-lbl">Key Expires In (Live Timer)</div>
           <div class="cd-grid">
             <div class="cd-cell"><div class="cd-num" id="cdH">12</div><div class="cd-unit">HOURS</div></div>
             <div class="cd-cell"><div class="cd-num" id="cdM">00</div><div class="cd-unit">MINUTES</div></div>
@@ -456,32 +456,31 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     if(msg) toast(msg, type);
   }
 
-  // Returns { valid: true, claim } OR { valid: false, reason: "none" | "expired" | "revoked" }
   async function checkClaimState(claim){
     if(!claim || !claim.key) return { valid: false, reason: "none" };
-
-    const expiresAt = Number(claim.expiresAt || claim.nextAt || 0);
     const now = Date.now();
     const keyNode = await fbGet("/keys/" + claim.key);
 
-    if(!keyNode || keyNode.status === "revoked" || keyNode.status === "deleted"){
+    if(!keyNode || ["revoked","deleted","banned","disabled","deactivated"].includes(String(keyNode.status || "").toLowerCase())){
       await fbDelete("/getkey_claims/" + DEVICE_ID);
       return { valid: false, reason: "revoked" };
     }
-
-    const keyExp = Number(keyNode.expiresAt || expiresAt || 0);
-    const effectiveExp = Math.min(expiresAt || keyExp, keyExp || expiresAt);
-
-    if(!effectiveExp || now >= effectiveExp){
+    if(keyNode.activated === false || !keyNode.expiresAt){
+      await fbDelete("/getkey_claims/" + DEVICE_ID);
+      return { valid: false, reason: "revoked" };
+    }
+    const latestExp = Number(keyNode.expiresAt);
+    if(now >= latestExp || String(keyNode.status || "").toLowerCase() === "expired"){
       await fbPatch("/keys/" + claim.key, { status: "expired" });
       await fbDelete("/getkey_claims/" + DEVICE_ID);
       return { valid: false, reason: "expired" };
     }
-
-    return {
-      valid: true,
-      claim: { ...claim, expiresAt: effectiveExp, nextAt: effectiveExp }
-    };
+    if(Number(claim.expiresAt) !== latestExp){
+      claim.expiresAt = latestExp;
+      claim.nextAt = latestExp;
+      fbPatch("/getkey_claims/" + DEVICE_ID, { expiresAt: latestExp, nextAt: latestExp });
+    }
+    return { valid: true, claim };
   }
 
   function applyClaimUI(claim){
@@ -489,15 +488,15 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     if(!claim){ clearActiveState(""); return; }
     activeClaim = claim;
     $("banner").classList.add("show");
-    $("bannerText").textContent = "Active key (12H)";
+    $("bannerText").textContent = "Active key (Live)";
     $("mainBtn").classList.add("active-mode");
     $("mainBtnText").textContent = "🔑 VIEW MY KEY";
-    $("noteText").textContent = "Key active — expires automatically after 12 hours.";
+    $("noteText").textContent = "Key active — synced live with admin.";
 
     const tick = () => {
       const left = claim.expiresAt - Date.now();
       if(left <= 0){
-        clearActiveState("12h key expired — generate a new key.", "err");
+        clearActiveState("Key expired — generate a new key.", "err");
         fbDelete("/getkey_claims/" + DEVICE_ID);
         if(claim.key) fbPatch("/keys/" + claim.key, { status: "expired" });
         return;
@@ -529,7 +528,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
     const status = await checkClaimState(rawClaim);
 
     if(status.valid){
-      consoleLog("ok", "✓", "Active 12h key verified");
+      consoleLog("ok", "✓", "Active key verified");
       consoleStep(100, "READY");
       await sleep(300);
       applyClaimUI(status.claim);
@@ -539,11 +538,8 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
       return;
     }
 
-    if(status.reason === "expired"){
-      consoleLog("warn", "!", "Previous 12h key expired — issuing new key");
-      clearActiveState("");
-    }else if(status.reason === "revoked"){
-      consoleLog("warn", "!", "Previous key revoked — issuing new key");
+    if(status.reason === "expired" || status.reason === "revoked"){
+      consoleLog("warn", "!", "Previous key expired/reset — issuing new key");
       clearActiveState("");
     }
 
@@ -685,16 +681,20 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 16px 24px;colo
 
     setInterval(async () => {
       if(busy || !activeClaim) return;
+      const prevExp = Number(activeClaim.expiresAt || 0);
       const check = await checkClaimState(activeClaim);
       if(!check.valid){
         clearActiveState(
           check.reason === "expired"
-            ? "12h key expired — generate a new key."
-            : "Key removed by admin — generate a new key.",
+            ? "Key expired — generate a new key."
+            : "Key reset or removed by admin — generate a new key.",
           "err"
         );
+      } else if(Number(check.claim.expiresAt) !== prevExp){
+        applyClaimUI(check.claim);
+        toast("Key timer updated by admin!", "ok");
       }
-    }, 15000);
+    }, 3000);
   });
 })();
 </script>
